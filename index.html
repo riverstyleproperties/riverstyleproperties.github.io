@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>River Style Properties | Commercial Real Estate Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, h4, .font-serif {
+            font-family: 'Cinzel', serif;
+        }
+        .modal {
+            transition: opacity 0.3s ease-in-out;
+            opacity: 0;
+            pointer-events: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+        }
+        .modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+        }
+        .modal-content {
+            position: relative;
+            z-index: 10;
+            transform: translateY(20px);
+            transition: transform 0.3s ease-out;
+        }
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.7)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.8s forwards;
+        }
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="flex items-center gap-2">
+                        <div class="w-10 h-10 bg-slate-900 flex items-center justify-center text-amber-500 rounded-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Z" />
+                            </svg>
+                        </div>
+                        <span class="font-serif text-xl font-bold text-slate-900 tracking-wider">RIVER STYLE</span>
+                    </a>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#about" class="text-sm font-medium text-slate-600 hover:text-amber-600 transition-colors uppercase tracking-widest">About</a>
+                    <a href="#services" class="text-sm font-medium text-slate-600 hover:text-amber-600 transition-colors uppercase tracking-widest">Services</a>
+                    <a href="#expertise" class="text-sm font-medium text-slate-600 hover:text-amber-600 transition-colors uppercase tracking-widest">Expertise</a>
+                    <a href="#process" class="text-sm font-medium text-slate-600 hover:text-amber-600 transition-colors uppercase tracking-widest">Process</a>
+                    <button onclick="openModal()" class="bg-slate-900 text-white px-6 py-2.5 rounded-sm hover:bg-amber-600 transition-colors duration-300 text-sm font-medium uppercase tracking-wide">
+                        Contact Us
+                    </button>
+                </div>
+                <div class="md:hidden flex items-center">
+                     <button onclick="openModal()" class="text-slate-900 p-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                        </svg>
+                     </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen min-h-[600px] flex items-center justify-center hero-bg">
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto fade-up">
+            <span class="block text-amber-500 font-bold tracking-[0.2em] uppercase text-sm mb-4">Miami • Brickell • Florida</span>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+                Refining The Standards of<br> <span class="text-amber-500">Commercial Excellence</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-200 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+                River Style Properties, LLC delivers premier nonresidential building operations and asset management solutions in the heart of Miami's financial district.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="openModal()" class="bg-amber-600 text-white px-8 py-4 rounded-sm hover:bg-amber-700 transition-colors duration-300 font-medium tracking-wide uppercase text-sm w-full sm:w-auto">
+                    Inquire Now
+                </button>
+                <a href="#about" class="bg-transparent border border-white text-white px-8 py-4 rounded-sm hover:bg-white hover:text-slate-900 transition-all duration-300 font-medium tracking-wide uppercase text-sm w-full sm:w-auto">
+                    Explore Vision
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce hidden md:block">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <div class="absolute -top-4 -left-4 w-24 h-24 bg-slate-100 rounded-tl-3xl -z-10"></div>
+                    <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-amber-50 rounded-br-3xl -z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop" alt="Modern Corporate Office Interior" class="w-full h-[500px] object-cover rounded-sm shadow-xl">
+                </div>
+                <div>
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="h-px w-12 bg-amber-600"></div>
+                        <span class="text-amber-600 font-semibold tracking-widest uppercase text-sm">Our Corporate Profile</span>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-8 leading-snug">
+                        Orchestrating Value in <br>Brickell's Real Estate Market
+                    </h2>
+                    <div class="space-y-6 text-slate-600 leading-relaxed">
+                        <p>
+                            River Style Properties, LLC is a distinguished operator in the field of nonresidential real estate, headquartered at the prestigious 1000 Brickell Avenue. We are dedicated to the meticulous management, leasing, and operational oversight of commercial assets, ensuring they perform at their absolute peak potential.
+                        </p>
+                        <p>
+                            Our philosophy is rooted in a deep understanding of the Miami market dynamics, allowing us to navigate the complexities of property ownership with precision and foresight. We act not merely as managers, but as strategic partners who safeguard the physical and financial integrity of every square foot under our care.
+                        </p>
+                        <p>
+                            From engaging with high-value tenants to implementing sustainable building practices, our team brings a cohesive approach to property operations. We pride ourselves on creating environments that foster business growth while maximizing asset longevity and investor returns.
+                        </p>
+                    </div>
+                    <div class="mt-10 flex items-center gap-8">
+                        <div>
+                            <span class="block text-3xl font-bold text-slate-900 font-serif">100%</span>
+                            <span class="text-sm text-slate-500 uppercase tracking-wide">Commitment</span>
+                        </div>
+                        <div class="h-10 w-px bg-slate-200"></div>
+                        <div>
+                            <span class="block text-3xl font-bold text-slate-900 font-serif">33131</span>
+                            <span class="text-sm text-slate-500 uppercase tracking-wide">Core Region</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-amber-600 font-semibold tracking-widest uppercase text-sm block mb-2">Our Capabilities</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900">Comprehensive Asset Solutions</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white p-10 rounded-sm shadow-sm hover:shadow-xl transition-all duration-300 border-t-4 border-transparent hover:border-amber-600 group">
+                    <div class="w-14 h-14 bg-slate-100 rounded-sm flex items-center justify-center mb-8 group-hover:bg-slate-900 transition-colors duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7 text-slate-700 group-hover:text-white transition-colors">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-4 font-serif">Property Operations</h3>
+                    <p class="text-slate-600 leading-relaxed mb-4">
+                        We oversee the daily operational lifecycle of nonresidential buildings with rigorous attention to detail and efficiency. Our team ensures that all facility systems function seamlessly, providing tenants with a reliable and professional environment.
+                    </p>
+                    <a href="#" onclick="openModal(); return false;" class="text-amber-600 font-medium hover:text-amber-700 inline-flex items-center text-sm uppercase tracking-wide">
+                        Request Details
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white p-10 rounded-sm shadow-sm hover:shadow-xl transition-all duration-300 border-t-4 border-transparent hover:border-amber-600 group">
+                    <div class="w-14 h-14 bg-slate-100 rounded-sm flex items-center justify-center mb-8 group-hover:bg-slate-900 transition-colors duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7 text-slate-700 group-hover:text-white transition-colors">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-4 font-serif">Leasing Management</h3>
+                    <p class="text-slate-600 leading-relaxed mb-4">
+                        Our strategic approach to tenant acquisition and retention minimizes vacancy rates in competitive markets. We handle contract negotiations and tenant relations to secure stable, long-term revenue streams for property owners.
+                    </p>
+                    <a href="#" onclick="openModal(); return false;" class="text-amber-600 font-medium hover:text-amber-700 inline-flex items-center text-sm uppercase tracking-wide">
+                        Request Details
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white p-10 rounded-sm shadow-sm hover:shadow-xl transition-all duration-300 border-t-4 border-transparent hover:border-amber-600 group">
+                    <div class="w-14 h-14 bg-slate-100 rounded-sm flex items-center justify-center mb-8 group-hover:bg-slate-900 transition-colors duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7 text-slate-700 group-hover:text-white transition-colors">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-4 font-serif">Financial Reporting</h3>
+                    <p class="text-slate-600 leading-relaxed mb-4">
+                        Transparency is key to our partnership model, offering comprehensive fiscal analysis and detailed reporting. We provide owners with clarity on operational costs, revenue forecasts, and asset valuation metrics.
+                    </p>
+                    <a href="#" onclick="openModal(); return false;" class="text-amber-600 font-medium hover:text-amber-700 inline-flex items-center text-sm uppercase tracking-wide">
+                        Request Details
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us / Expertise Section -->
+    <section id="expertise" class="py-24 bg-slate-900 text-white relative overflow-hidden">
+        <!-- Abstract Decoration -->
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-slate-800 opacity-20 skew-x-12 transform translate-x-20"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <div>
+                    <span class="text-amber-500 font-semibold tracking-widest uppercase text-sm block mb-2">Why Choose River Style</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-8 font-serif leading-snug">
+                        Distinguished by Diligence, <br>Defined by Results.
+                    </h2>
+                    <p class="text-slate-400 mb-8 leading-relaxed">
+                        In the competitive landscape of Miami real estate, choosing the right operating partner is critical. We do not just manage buildings; we cultivate assets. Our presence in the 33131 zip code affords us a unique vantage point on market trends and local regulations.
+                    </p>
+                    <img src="https://images.unsplash.com/photo-1464938050520-ef2270bb8ce8?q=80&w=2074&auto=format&fit=crop" alt="Miami Architectural Detail" class="rounded-sm shadow-2xl border border-slate-700 opacity-90">
+                </div>
+                <div class="space-y-10 flex flex-col justify-center">
+                    <!-- Benefit 1 -->
+                    <div class="flex gap-6">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 rounded-full border border-amber-500/30 flex items-center justify-center bg-amber-500/10">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-amber-500">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-2">Strategic Brickell Location</h4>
+                            <p class="text-slate-400 leading-relaxed">
+                                Our physical presence at 1000 Brickell Ave ensures rapid response times and a tangible connection to the assets and tenants we manage in the downtown district.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Benefit 2 -->
+                    <div class="flex gap-6">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 rounded-full border border-amber-500/30 flex items-center justify-center bg-amber-500/10">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-amber-500">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-2">Uncompromising Integrity</h4>
+                            <p class="text-slate-400 leading-relaxed">
+                                We adhere to the highest standards of ethical conduct in real estate. Our reputation is built on transparent dealings and honoring our commitments to owners and tenants alike.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Benefit 3 -->
+                    <div class="flex gap-6">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 rounded-full border border-amber-500/30 flex items-center justify-center bg-amber-500/10">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-amber-500">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 1 0 7.5 7.5h-7.5V6Z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0 0 13.5 3v7.5Z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-2">Tailored Operational Strategy</h4>
+                            <p class="text-slate-400 leading-relaxed">
+                                We reject "one-size-fits-all" management. Every building has a unique character and requirement set; we customize our operational plans to align with specific asset goals.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-amber-600 font-semibold tracking-widest uppercase text-sm block mb-2">Our Methodology</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 font-serif">The Path to Asset Optimization</h2>
+            </div>
+
+            <div class="relative">
+                <!-- Connecting Line (Desktop) -->
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-slate-200 -z-0 transform -translate-y-1/2"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12 relative z-10">
+                    <!-- Step 1 -->
+                    <div class="bg-slate-50 text-center">
+                        <div class="w-20 h-20 mx-auto bg-white border-4 border-slate-100 rounded-full flex items-center justify-center mb-6 shadow-sm relative">
+                            <span class="text-2xl font-bold text-amber-600 font-serif">01</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Comprehensive Audit</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed max-w-xs mx-auto">
+                            We begin by thoroughly analyzing the current state of the property, reviewing lease agreements, operational costs, and physical infrastructure.
+                        </p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="bg-slate-50 text-center">
+                        <div class="w-20 h-20 mx-auto bg-white border-4 border-slate-100 rounded-full flex items-center justify-center mb-6 shadow-sm relative">
+                            <span class="text-2xl font-bold text-amber-600 font-serif">02</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Strategic Blueprinting</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed max-w-xs mx-auto">
+                            Based on our audit, we design a customized management roadmap tailored to enhance tenant satisfaction and increase net operating income.
+                        </p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="bg-slate-50 text-center">
+                        <div class="w-20 h-20 mx-auto bg-white border-4 border-slate-100 rounded-full flex items-center justify-center mb-6 shadow-sm relative">
+                            <span class="text-2xl font-bold text-amber-600 font-serif">03</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Execution & Monitoring</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed max-w-xs mx-auto">
+                            We implement the strategy with precision, utilizing real-time reporting to monitor performance and make data-driven adjustments as needed.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="py-20 bg-slate-900 border-t border-slate-800">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-white mb-6 font-serif">Ready to Elevate Your Property?</h2>
+            <p class="text-slate-400 mb-10 text-lg">
+                Connect with our team at River Style Properties to discuss how we can bring professional management excellence to your real estate portfolio.
+            </p>
+            <button onclick="openModal()" class="inline-block bg-amber-600 hover:bg-amber-700 text-white font-semibold py-4 px-10 rounded-sm transition duration-300 uppercase tracking-widest text-sm shadow-lg shadow-amber-900/20">
+                Start the Conversation
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-white py-16 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+                <div>
+                    <h3 class="text-2xl font-serif font-bold text-white mb-2 tracking-wider">RIVER STYLE</h3>
+                    <p class="text-slate-500 text-sm uppercase tracking-widest">Properties, LLC</p>
+                </div>
+
+                <div class="flex flex-col gap-4 text-slate-400">
+                    <div class="flex items-start gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-amber-600 shrink-0">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                        </svg>
+                        <span>1000 Brickell Ave<br>Miami, FL 33131</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-amber-600 shrink-0">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+                        </svg>
+                        <a href="mailto:miguel@riverstyleproperties.info" class="hover:text-white transition-colors">miguel@riverstyleproperties.info</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-slate-900 text-center md:text-left text-slate-600 text-sm">
+                <p>&copy; 2024 River Style Properties, LLC. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="modal">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content bg-white w-full max-w-lg mx-4 rounded-sm shadow-2xl relative overflow-hidden">
+            <!-- Modal Header -->
+            <div class="bg-slate-900 p-6 flex justify-between items-center">
+                <h3 class="text-white text-xl font-serif">Contact Us</h3>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-white transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Body Form -->
+            <div class="p-8">
+                <p class="text-slate-500 mb-6 text-sm">
+                    Please fill out the form below to inquire about our services or schedule a consultation. We typically respond within 24 hours.
+                </p>
+                <form id="contactForm" onsubmit="handleFormSubmit(event)" class="space-y-5">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-slate-700 mb-1">Full Name</label>
+                        <input type="text" id="name" required class="w-full border border-slate-300 rounded-sm px-4 py-2 focus:ring-1 focus:ring-amber-600 focus:border-amber-600 outline-none transition-all">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-slate-700 mb-1">Email Address</label>
+                        <input type="email" id="email" required class="w-full border border-slate-300 rounded-sm px-4 py-2 focus:ring-1 focus:ring-amber-600 focus:border-amber-600 outline-none transition-all">
+                    </div>
+                    <div>
+                        <label for="subject" class="block text-sm font-medium text-slate-700 mb-1">Inquiry Type</label>
+                        <select id="subject" class="w-full border border-slate-300 rounded-sm px-4 py-2 focus:ring-1 focus:ring-amber-600 focus:border-amber-600 outline-none transition-all bg-white">
+                            <option>General Inquiry</option>
+                            <option>Property Management Services</option>
+                            <option>Leasing Information</option>
+                            <option>Vendor Partnership</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-slate-700 mb-1">Message</label>
+                        <textarea id="message" rows="4" required class="w-full border border-slate-300 rounded-sm px-4 py-2 focus:ring-1 focus:ring-amber-600 focus:border-amber-600 outline-none transition-all"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-amber-600 text-white font-medium py-3 rounded-sm hover:bg-amber-700 transition-colors uppercase tracking-wide text-sm">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-overlay" onclick="closeSuccessModal()"></div>
+        <div class="modal-content bg-white w-full max-w-sm mx-4 rounded-sm shadow-2xl p-8 text-center">
+            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 text-green-600">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                </svg>
+            </div>
+            <h3 class="text-2xl font-bold text-slate-900 mb-2 font-serif">Message Sent</h3>
+            <p class="text-slate-600 mb-6">Thank you for contacting River Style Properties. We have received your inquiry and will be in touch shortly.</p>
+            <button onclick="closeSuccessModal()" class="w-full bg-slate-900 text-white font-medium py-2 rounded-sm hover:bg-slate-800 transition-colors">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const contactModal = document.getElementById('contactModal');
+        const successModal = document.getElementById('successModal');
+        const contactForm = document.getElementById('contactForm');
+        const navbar = document.getElementById('navbar');
+
+        // Modal Logic
+        function openModal() {
+            contactModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            contactModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function openSuccessModal() {
+            successModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSuccessModal() {
+            successModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Form Handling
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            // In a real application, you would send the data to a server here.
+            // For now, we simulate success.
+            closeModal();
+            
+            // Artificial delay to simulate processing
+            setTimeout(() => {
+                contactForm.reset();
+                openSuccessModal();
+            }, 300);
+        }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.replace('h-20', 'h-16');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.replace('h-16', 'h-20');
+            }
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") {
+                closeModal();
+                closeSuccessModal();
+            }
+        });
+    </script>
+</body>
+</html>
